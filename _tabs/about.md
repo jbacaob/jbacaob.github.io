@@ -6,11 +6,11 @@ order: 0
 
 Welcome to my professional page!
 
-This is Jafet Baca, a fifth-year Ph.D. Candidate in Economics at Emory University, GA.
+This is Jafet Baca, a fifth-year Ph.D. Candidate in Economics at Emory University, GA, fortunate to be co-advised by [Prof. Vivian Yue, Ph.D.](https://sites.google.com/site/vyuesite/) and [Prof. Andrés Blanco, Ph.D.](https://www.andresjblanco.com/)
 
 I graduated <em>Magna Cum Laude</em> from Universidad Centroamericana (UCA-Nicaragua) in April 2021 with a Bachelor's Degree in Applied Economics.
 
-Some of my hobbies include hiking, solving Euclidean Geometry problems, and coding.
+Some of my hobbies include hiking, Euclidean Geometry, and coding.
 
 <div class="row">
     <div class="column" style="float: left;width: 50%;">
