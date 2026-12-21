@@ -10,7 +10,6 @@ export const CV_PDF = '/assets/pdf/CV.pdf';
 export const CONTACT = {
   organization: 'Department of Economics',
   addressLines: ['Emory University'],
-  emails: ['jbaca.ob@gmail.com'],
 };
 
 export type SocialIcon = 'website' | 'scholar' | 'email' | 'github' | 'linkedin' | 'twitter';
