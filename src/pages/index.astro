@@ -1,0 +1,148 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_AFFILIATION, SITE_DESCRIPTION, SITE_ROLE, SITE_TITLE } from '../consts';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import portrait from '../assets/jbaca.jpg';
+import { papers } from '../utils/bibtex';
+import { url } from '../utils/paths';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+).slice(0, 3);
+
+const selected = papers.filter((p) => p.fields.selected);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.hero {
+				display: flex;
+				align-items: center;
+				gap: 4rem;
+				padding: 4rem 0;
+				margin-bottom: 2rem;
+			}
+			.hero-content { flex: 3; }
+			.hero-image { 
+				flex: 2; 
+				text-align: center;
+                position: relative;
+			}
+			.hero-image img {
+				width: 280px;
+				height: 280px;
+				object-fit: cover;
+				object-position: 50% 12%;
+				border-radius: 50%;
+				border: 6px solid var(--color-bg);
+				box-shadow: 0 0 0 1px var(--color-border), var(--shadow-lg);
+			}
+            
+            .pub-mini-item {
+                margin-bottom: 1.5rem;
+                padding-bottom: 1.5rem;
+                border-bottom: 1px solid var(--color-border);
+            }
+            .pub-mini-item:last-child { border-bottom: none; margin-bottom: 0; }
+            .pub-title { font-weight: 700; color: var(--color-text-main); display: block; margin-bottom: 0.25rem; font-family: var(--font-serif); font-size: 1.1rem; }
+            .pub-meta { font-size: 0.9rem; color: var(--color-text-muted); }
+
+			.hero-buttons {
+				display: flex;
+				gap: 1rem;
+				flex-wrap: wrap;
+			}
+			@media (max-width: 768px) {
+				.hero { flex-direction: column-reverse; text-align: center; padding: 2rem 0; gap: 2rem; }
+                .hero-image img { width: 200px; height: 200px; }
+                .hero-buttons { justify-content: center; }
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main data-pagefind-body>
+			<section class="hero">
+				<div class="hero-content">
+					<h1 style="margin-bottom: 0.5rem; font-size: 3rem;">{SITE_TITLE}</h1>
+					<h2 style="font-weight: 400; color: var(--color-text-muted); margin-bottom: 1.5rem; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.05em; font-size: 1rem; border-bottom: none; padding-bottom: 0; display: block; margin-top: 0;">
+						{SITE_ROLE}<br/>
+						{SITE_AFFILIATION}
+					</h2>
+					<p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem;">
+						Welcome to my professional page! I am a fifth-year Ph.D. Candidate in Economics at Emory University, fortunate to be co-advised by <a href="https://sites.google.com/site/vyuesite/">Prof. Vivian Yue</a> and <a href="https://www.andresjblanco.com/">Prof. Andrés Blanco</a>. My interests are <strong>International, Monetary, and Computational Macroeconomics</strong>.
+					</p>
+					<div class="hero-buttons">
+						<a href={url('/research/')} class="btn">View Research</a>
+						<a href={url('/cv/')} class="btn btn-outline">Curriculum Vitae</a>
+					</div>
+				</div>
+				<div class="hero-image">
+					<Image src={portrait} width={560} height={682} alt="Portrait of Jafet Baca" fetchpriority="high" loading="eager" decoding="async" />
+				</div>
+			</section>
+
+			<hr style="margin: 3rem 0; border-top: 1px solid var(--color-border);" />
+
+			<div class="grid-2" style="gap: 4rem; margin-top: 0;">
+                <section>
+                    <h2 style="margin-top: 0;">Selected Research</h2>
+                    <div class="publication-list">
+                        {selected.map((p) => (
+                            <div class="pub-mini-item">
+                                <a class="pub-title" href={url("/research/")}>{p.fields.title}</a>
+                                <div class="pub-meta">
+                                    {p.coauthors.length > 0 && <Fragment>with {p.coauthors.map((c) => c.name).join(', ')}<br/></Fragment>}
+                                    <span style="font-style: italic; color: var(--color-accent);">{p.fields.journal ?? 'Working paper'}</span>, {p.fields.year}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <a href={url('/research/')} style="font-weight: 600;">View Full List &rarr;</a>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 style="margin-top: 0;">Latest Posts</h2>
+                    <ul style="list-style: none; padding: 0;">
+                        {posts.map((post) => (
+                            <li style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px dashed var(--color-border);">
+                                <a href={url(`/posts/${post.id}/`)} style="display: block; font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; color: var(--color-text-main); margin-bottom: 0.25rem;">
+                                    {post.data.title}
+                                </a>
+                                <small style="color: var(--color-text-muted); text-transform: uppercase; font-size: 0.8rem;">
+                                    <FormattedDate date={post.data.pubDate} />
+                                </small>
+                            </li>
+                        ))}
+                    </ul>
+                    <a href={url('/blog/')} style="font-weight: 600;">View Blog &rarr;</a>
+                </section>
+            </div>
+
+			<hr style="margin: 3rem 0; border-top: 1px solid var(--color-border);" />
+
+			<div class="grid-2" style="gap: 4rem; margin-top: 0;">
+				<section>
+					<h2 style="margin-top: 0;">Education</h2>
+					<p style="margin-bottom: 1rem;"><strong style="color: var(--color-text-main);">Ph.D. in Economics</strong><br/>Emory University, 2022 - now</p>
+					<p><strong style="color: var(--color-text-main);">Bachelor's Degree in Applied Economics</strong>, <em>Magna Cum Laude</em><br/>Universidad Centroamericana (UCA-Nicaragua), April 2021</p>
+				</section>
+				<section>
+					<h2 style="margin-top: 0;">Beyond Research</h2>
+					<p>Some of my hobbies include hiking, Euclidean Geometry, and coding.</p>
+					<p><small>Profile photo courtesy of <a href="https://jinzhangoo7.github.io/">Jin Zhang</a>.</small></p>
+				</section>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

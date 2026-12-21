@@ -1,0 +1,65 @@
+---
+import { citation, type Paper } from '../utils/bibtex';
+import { url } from '../utils/paths';
+
+interface Props { paper: Paper }
+const { paper } = Astro.props;
+const f = paper.fields;
+const links = [
+	['Paper', f.url],
+	['Empirical Paper', f.empirical],
+	['Working paper', f.workingpaper],
+	['Code', f.code],
+].filter(([, href]) => href) as [string, string][];
+const cite = paper.type === 'misc' ? null : citation(paper);
+---
+
+<article class="publication-item">
+	<h3 class="pub-title">{f.title}</h3>
+	{paper.coauthors.length > 0 && (
+		<div class="pub-authors">
+			with {paper.coauthors.map((c, i) => (
+				<Fragment>{i > 0 && ' · '}{c.href ? <a href={c.href}>{c.name}</a> : c.name}</Fragment>
+			))}
+		</div>
+	)}
+	{f.dateline && <div class="pub-venue">{f.dateline}</div>}
+	{f.note && <div class="pub-note">{f.note}</div>}
+	{(links.length > 0 || f.abstract || cite) && (
+		<div class="pub-links">
+			{f.abstract && <button type="button" class="pub-btn" aria-expanded="false" aria-controls={`abs-${paper.key}`}>Abstract</button>}
+			{links.map(([label, href]) => <a class="pub-btn" href={url(href)} target="_blank" rel="noopener">{label}</a>)}
+			{cite && <button type="button" class="pub-btn" aria-expanded="false" aria-controls={`bib-${paper.key}`}>BibTeX</button>}
+		</div>
+	)}
+	{f.abstract && <p class="pub-panel" id={`abs-${paper.key}`} hidden>{f.abstract}</p>}
+	{cite && (
+		<div class="pub-panel pub-bib" id={`bib-${paper.key}`} hidden data-pagefind-ignore>
+			<button type="button" class="pub-copy">Copy</button>
+			<pre>{cite}</pre>
+		</div>
+	)}
+</article>
+
+<style>
+	.publication-item:last-child { border-bottom: none; }
+	.pub-title { margin: 0; font-size: 1.15rem; line-height: 1.4; color: var(--color-text-main); }
+	.pub-note { color: var(--color-text-muted); font-size: 0.95rem; }
+	.pub-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+	.pub-btn {
+		padding: 0.2rem 0.6rem;
+		border: 1px solid var(--color-accent);
+		border-radius: 4px;
+		background: transparent;
+		color: var(--color-accent);
+		font: inherit;
+		font-size: 0.85rem;
+		line-height: 1.5;
+		cursor: pointer;
+	}
+	.pub-btn:hover, .pub-btn[aria-expanded='true'] { background: var(--color-accent); color: var(--color-bg); opacity: 1; text-decoration: none; }
+	.pub-panel { margin: 1rem 0 0; padding: 0 0 0 1rem; border-left: 3px solid var(--color-accent); }
+	.pub-bib { position: relative; }
+	.pub-bib pre { margin: 0; padding-right: 4rem; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--color-text-main); }
+	.pub-copy { position: absolute; top: 0; right: 0; border: none; background: none; color: var(--color-accent); font: inherit; font-size: 0.85rem; cursor: pointer; }
+</style>

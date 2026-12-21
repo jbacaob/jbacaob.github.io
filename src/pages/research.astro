@@ -1,0 +1,54 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PaperItem from '../components/PaperItem.astro';
+import { SITE_TITLE } from '../consts';
+import { papers } from '../utils/bibtex';
+
+const sections = [
+	['published', 'Publications'],
+	['working', 'Working Papers'],
+	['progress', 'Work in Progress'],
+	['dormant', 'Dormant Working Papers and Essays'],
+	['handout', 'Mathematical Handouts'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Research | ${SITE_TITLE}`} description="Publications, working papers and work in progress by Jafet Baca." />
+	</head>
+	<body>
+		<Header />
+		<main data-pagefind-body>
+			<h1>Research</h1>
+			{sections.map(([id, title]) => (
+				<section>
+					<h2>{title}</h2>
+					<div style="margin-top: 1rem;">
+						{papers.filter((p) => p.fields.section === id).map((paper) => <PaperItem paper={paper} />)}
+					</div>
+				</section>
+			))}
+		</main>
+		<Footer />
+		<script>
+			document.querySelectorAll<HTMLButtonElement>('.pub-btn[aria-controls]').forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const panel = document.getElementById(btn.getAttribute('aria-controls')!)!;
+					panel.hidden = !panel.hidden;
+					btn.setAttribute('aria-expanded', String(!panel.hidden));
+				});
+			});
+			document.querySelectorAll<HTMLButtonElement>('.pub-copy').forEach((btn) => {
+				btn.addEventListener('click', async () => {
+					await navigator.clipboard.writeText(btn.nextElementSibling?.textContent ?? '');
+					btn.textContent = 'Copied!';
+					setTimeout(() => (btn.textContent = 'Copy'), 2000);
+				});
+			});
+		</script>
+	</body>
+</html>
