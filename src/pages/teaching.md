@@ -18,8 +18,8 @@ description: Courses taught by Jafet Baca at Emory University and Universidad Ce
 
 ## Teaching (Emory University)
 
-> **ECON 610 - Macroeconomic Theory II (G)**  
-> Fall 2024 · Teaching Assistant for [Prof. Alexander Monge-Naranjo, Ph.D.](https://economics.emory.edu/people/faculty/biography/monge-naranjo-alexander.html)  
+> **ECON 611 - Macroeconomic Theory II (G)**  
+> Spring 2026 · Teaching Assistant for [Prof. Alexander Monge-Naranjo, Ph.D.](https://economics.emory.edu/people/faculty/biography/monge-naranjo-alexander.html)  
 > Topics: Aggregation and asset pricing, incomplete markets and heterogeneity, incomplete markets with default, recursive contracts
 
 > **[ECON 220 - Data Science for Economists, Lab (U)](https://github.com/jbacaob/ECON-220-Lab/tree/main)**  
