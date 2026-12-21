@@ -50,7 +50,11 @@ $$
 
 Our goal is to show that the numerators of both expressions are positive.
 
+<div class="claim">
+
 **Claim 1.** For any $x\in (0,1)$ and $p\in \mathbb{N}$ with $p>2$, it is true that $1>\left[1+p(1-x)\right]x^p$.
+
+</div>
 
 *Proof*. By virtue of [Bernoulli's inequality](https://en.wikipedia.org/wiki/Bernoulli%27s_inequality), we find that
 
@@ -62,7 +66,11 @@ Since $(1-x)^2 > 0$, it follows that $1 > x(2-x)$. Therefore $1>[x(2-x)]^p \geq 
 
 This proves that $dS/dx>0$. Similarly, we argue that
 
+<div class="claim">
+
 **Claim 2.** The function $g(x) = 2\left[1-(1-p)(1+p)x^p\right] - p(p+1)x^{p-1} - p(p+1)x^{p+1}$ is strictly positive on $(0,1)$.
+
+</div>
 
 *Proof*. We readily deduce that
 

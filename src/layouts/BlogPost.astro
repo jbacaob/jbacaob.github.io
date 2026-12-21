@@ -417,6 +417,27 @@ const { title, description, pubDate, updatedDate, banner, authors, tags, id, hea
 				--callout-accent: #dc2626;
 				--callout-surface: rgba(220, 38, 38, 0.12);
 			}
+			/* Claims, lemmas and other numbered statements */
+			.prose :global(.claim) {
+				margin: 1.5rem 0;
+				padding: 0.75rem 1.1rem;
+				border-left: 3px solid var(--color-accent);
+				border-radius: 0 var(--radius) var(--radius) 0;
+				background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+			}
+			.prose :global(.claim p) {
+				margin: 0.5rem 0;
+				text-align: left;
+			}
+			.prose :global(.claim > :first-child) {
+				margin-top: 0;
+			}
+			.prose :global(.claim > :last-child) {
+				margin-bottom: 0;
+			}
+			.prose :global(.claim > p:first-child > strong:first-child) {
+				color: var(--color-accent);
+			}
 
 			.title {
 				margin-bottom: 1em;

@@ -61,12 +61,14 @@ The wild bootstrap improves on the residual bootstrap in that it is robust to co
 
 $$
 W_i \in \left\{\frac{1+\sqrt{5}}{2},\frac{1-\sqrt{5}}{2}\right\},\quad 
-\mbox{Pr}\left(W_i = \frac{1+\sqrt{5}}{2} \right) = -\frac{1-\sqrt{5}}{2\sqrt{5}}
+\mathrm{Pr}\left(W_i = \frac{1+\sqrt{5}}{2} \right) = -\frac{1-\sqrt{5}}{2\sqrt{5}}
 $$
 
-It is routine to check that $\mathbb{E}[W_i] = 0$ and $\mbox{Var}(W_i) = 1$ by using elementary expansions. Note that the values that $W_i$ can take on are nothing else but the golden ratio and its additive inverse. Thus, it is natural to conjecture the existence of a relationship between the moments of $W_i$ and the golden number. This is indeed the case.
+It is routine to check that $\mathbb{E}[W_i] = 0$ and $\mathrm{Var}(W_i) = 1$ by using elementary expansions. Note that the values that $W_i$ can take on are nothing else but the golden ratio and its additive inverse. Thus, it is natural to conjecture the existence of a relationship between the moments of $W_i$ and the golden number. This is indeed the case.
 
 ## The result
+
+<div class="claim">
 
 **Lemma.** Let $X$ be a random variable that follows the two-point distribution of Mammen (1993), and $n$ any positive integer. Therefore, 
 
@@ -77,6 +79,8 @@ $$
 
 
 where $F_i$ is the $i-$th Fibonacci number.
+
+</div>
 
 *Proof.* Recall the definitions of $\phi$ and $\bar{\phi}$, and that $\phi\cdot \bar{\phi} = -1$. Operate accordingly on the two-point distribution of Mammen (1993) to infer that,
 
@@ -92,4 +96,4 @@ $$
 
 which is precisely the closed-form expression of the $(n-1)-$th Fibonacci number. $\square$
 
-Thus, the above lemma implies that $\mathbb{E}{X} = 0$, $\mathbb{E}{X^2} = 1$, and $\mathbb{E}{X^{n+1}} = \mathbb{E}{X^{n}} + \mathbb{E}{X^{n-1}}\ \forall\ n \geq 2$. It is immediate that $\mathbb{E}{W_i} = 0$ and $\mbox{Var}(W_i) = 1$, as per the requirements of the i.i.d. multipliers of the wild bootstrap.
+Thus, the above lemma implies that $\mathbb{E}{X} = 0$, $\mathbb{E}{X^2} = 1$, and $\mathbb{E}{X^{n+1}} = \mathbb{E}{X^{n}} + \mathbb{E}{X^{n-1}}\ \forall\ n \geq 2$. It is immediate that $\mathbb{E}{W_i} = 0$ and $\mathrm{Var}(W_i) = 1$, as per the requirements of the i.i.d. multipliers of the wild bootstrap.
