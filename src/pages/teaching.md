@@ -32,7 +32,7 @@ description: Courses taught by Jafet Baca at Emory University and Universidad Ce
 
 > **ECON 611 - Macroeconomic Theory II (G)**  
 > Spring 2024 · Teaching Assistant for [Prof. Kaiji Chen, Ph.D.](https://economics.emory.edu/people/faculty/biography/chen-kaiji.html)  
-> Topics: Asset pricing, arrow-debreu and sequential markets, permanent-income life-cycle models, general equilibrium with aggregate uncertainty
+> Topics: Asset pricing, Arrow-Debreu and sequential markets, permanent-income life-cycle models, general equilibrium with aggregate uncertainty
 
 > **ECON 415 - Behavioral Economics and Finance (U)**  
 > Fall 2023 · Teaching Assistant for [Prof. Kelli Lanier, Ph.D.](https://economics.emory.edu/people/faculty/biography/lanier-kelli.html)  
