@@ -1,0 +1,32 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { CV_PDF, SITE_TITLE } from '../consts';
+import { url } from '../utils/paths';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`CV | ${SITE_TITLE}`} description="Curriculum vitae of Jafet Baca." />
+		<style>
+			.cv-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+			.cv-head h1 { margin: 0; }
+			object { display: block; width: 100%; aspect-ratio: 1 / 1.35; border: 1px solid var(--color-border); border-radius: var(--radius); }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="cv-head">
+				<h1>CV</h1>
+				<a class="btn" href={url(CV_PDF)} target="_blank" rel="noopener">Download PDF</a>
+			</div>
+			<object data={`${url(CV_PDF)}#view=FitH&toolbar=1`} type="application/pdf" aria-label="Curriculum vitae of Jafet Baca">
+				<p>Preview not available here. <a href={url(CV_PDF)}>Open the PDF.</a></p>
+			</object>
+		</main>
+		<Footer />
+	</body>
+</html>

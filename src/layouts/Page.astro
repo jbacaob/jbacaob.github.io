@@ -1,0 +1,37 @@
+---
+// Layout for simple pages written in Markdown (Teaching, Resources)
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+const { title, description } = Astro.props.frontmatter ?? Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`${title} | ${SITE_TITLE}`} description={description} />
+		<style>
+			.page-body :global(ul) { padding-left: 1.4rem; color: var(--color-text-muted); }
+			.page-body :global(li) { margin: 0.5rem 0; }
+			/* Each quote block is one entry, styled like the entries on the Research page */
+			.page-body :global(blockquote) {
+				margin: 0 0 1.5rem;
+				padding: 0 0 1.5rem;
+				border-bottom: 1px solid var(--color-border);
+			}
+			.page-body :global(blockquote p) { margin: 0; }
+			.page-body :global(blockquote strong) { color: var(--color-text-main); font-size: 1.1rem; }
+			.page-body :global(blockquote strong a) { text-decoration: underline; text-underline-offset: 3px; }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main data-pagefind-body>
+			<h1>{title}</h1>
+			<div class="page-body"><slot /></div>
+		</main>
+		<Footer />
+	</body>
+</html>
