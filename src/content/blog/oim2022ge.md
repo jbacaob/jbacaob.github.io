@@ -13,8 +13,12 @@ La delegación nicaragüense estuvo conformada por Isaac Rodríguez, José Rivas
 
 Como es costumbre, en esta entrada resolveré los dos problemas de geometría euclidiana que formaron parte de los exámenes; a saber, los problemas 1 (dificultad baja) y 5 (dificultad intermedia).
 
+<blockquote>
+
 **Problema 1.** Sea $ABC$ un triángulo equilátero con circuncentro $O$ y circuncírculo $\Gamma$. Sea $D$ un punto en el arco menor $BC$, con $DB>DC$. La
 mediatriz de $OD$ corta a $\Gamma$ en $E$ y $F$, con $E$ en el arco menor $BC$. Sea $P$ el punto de corte de $BE$ y $CF$. Probar que $PD$ es perpendicular a $BC$.
+
+</blockquote>
 
 ![OIM 2022, P1](/assets/img/blog5/P1.svg)
 
@@ -23,8 +27,12 @@ propiedad. Por consiguiente, $OEDF$ es un rombo con diagonales $OD$ y $EF$ que s
 
 Como $\angle BOC = \angle EOF = 120^{\circ}$, por criterio LAL conseguimos que $\bigtriangleup BOC \cong \bigtriangleup EOF$, así que $EF = BC = AB = AC$. Esto implica que $ABEF,\ AECF$ y $BECF$ son trapecios isósceles con $BE \parallel AF,\ CE \parallel FB$ y $AE \parallel CF$, respectivamente. Lo anterior permite deducir que $AEPF$ es un paralelogramo, así que $AP$ pasa por $M$ y es su punto medio. En consecuencia, $AOPD$ es también un paralelogramo con $AO \parallel PD$. Ya que $AO$ es la mediatriz de $BC$, concluimos que $PD\perp BC$, como deseábamos probar. $\Box$
 
-**Problema 5.** Sea $ABC$ un triángulo acutángulo con circuncírculo $\Gamma$. Sean $P$ y $Q$ puntos en el semiplano definido por $BC$ que contiene a $A$, tales que $BP$ y $CQ$ a $\Gamma$ con $PB = BC = CQ$. Sean $K$ y $L$ puntos distintos de $A$ en la bisectriz externa del ángulo $\angle CAB$, tales que
+<blockquote>
+
+**Problema 5.** Sea $ABC$ un triángulo acutángulo con circuncírculo $\Gamma$. Sean $P$ y $Q$ puntos en el semiplano definido por $BC$ que contiene a $A$, tales que $BP$ y $CQ$ son tangentes a $\Gamma$ con $PB = BC = CQ$. Sean $K$ y $L$ puntos distintos de $A$ en la bisectriz externa del ángulo $\angle CAB$, tales que
 $BK = BA$ y $CL = CA$. Sea $M$ el punto de corte de las rectas $PK$ y $QL$. Demostrar que $MK = ML$.
+
+</blockquote>
 
 ![OIM 2022, P2](/assets/img/blog5/P2.svg)
 

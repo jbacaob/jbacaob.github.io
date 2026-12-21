@@ -9,7 +9,11 @@ tags: ["problem solving","euclidean geometry"]
 
 Uno de los aspectos detrás de la belleza de las matemáticas es la variedad de enfoques que pueden llevar a resolver un problema. Hace poco me topé con un ejercicio sencillo que encapsula satisfactoriamente esta idea: el problema 5 del nivel 6 del examen presencial para admisión a la Academia Sabatina de Jóvenes Talento (ASJTNIC).  A continuación, presento el enunciado del ejercicio y soluciones comunicadas por colegas instructores:
 
+<blockquote>
+
 **Problema.** Dado un cuadrado $ABCD$, los puntos $E$ y $F$ están sobre los lados $BC$ y $CD$. Se tiene que $BE + FD = EF$. ¿Cuánto mide el ángulo $EAF$?
+
+</blockquote>
 
 ![Ejercicio 7 sol, F0](/assets/img/blog3/F0.svg)
 
